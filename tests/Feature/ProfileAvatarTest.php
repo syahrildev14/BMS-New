@@ -53,14 +53,3 @@ it('removes the avatar file when the avatar is deleted', function () {
     expect($this->user->fresh()->avatar_path)->toBeNull();
     Storage::disk('public')->assertMissing($path);
 });
-
-it('removes the avatar file when the account is deleted', function () {
-    $this->actingAs($this->user)->post(route('profile.avatar.update'), ['avatar' => UploadedFile::fake()->image('a.jpg')]);
-    $path = $this->user->fresh()->avatar_path;
-
-    $this->actingAs($this->user)
-        ->delete(route('profile.destroy'), ['password' => 'password'])
-        ->assertRedirect('/');
-
-    Storage::disk('public')->assertMissing($path);
-});

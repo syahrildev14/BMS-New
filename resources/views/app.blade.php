@@ -6,11 +6,19 @@
 
         <title inertia>{{ config('app.name', 'Laravel') }}</title>
 
-        <link rel="icon" href="/favicon.ico" sizes="any">
-        <link rel="icon" type="image/png" href="/logo-icon.png">
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        <link rel="icon" href="/favicon.ico?v=20261215" sizes="any">
+        <link rel="icon" type="image/png" href="/logo-icon.png?v=20261215">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261215">
+
+        {{-- PWA (2026-12-15): bisa dipasang seperti aplikasi di HP/laptop --}}
+        <link rel="manifest" href="/manifest.webmanifest">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-title" content="BMS">
+        <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
         @php($theme = app(\App\Services\AppearanceService::class)->theme())
+        <meta name="theme-color" content="{{ $theme['color'] }}">
         <style>:root{--brand:{{ $theme['color'] }};--brand-foreground:{{ $theme['foreground'] }}}</style>
 
         <link rel="preconnect" href="https://fonts.bunny.net">

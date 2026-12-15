@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') - {{ config('app.name', 'BMS') }}</title>
-    <link rel="icon" type="image/png" href="/logo-icon.png">
+    <link rel="icon" type="image/png" href="/logo-icon.png?v=20261215">
     <style>
         :root { --bg:#f9fafb; --fg:#111827; --muted:#6b7280; --brand:#2563eb; --border:#d1d5db; }
         @media (prefers-color-scheme: dark) { :root { --bg:#0a0a0a; --fg:#f5f5f5; --muted:#a3a3a3; --brand:#60a5fa; --border:#404040; } }
@@ -26,7 +26,7 @@
 </head>
 <body>
     <main>
-        <img src="/logo-icon.png" alt="">
+        <img src="/logo-icon.png?v=20261215" alt="">
         <p class="code">@yield('code')</p>
         <h1>@yield('title')</h1>
         <p>@yield('message')</p>
