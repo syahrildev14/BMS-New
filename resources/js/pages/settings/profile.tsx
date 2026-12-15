@@ -6,7 +6,6 @@ import { PageHeader } from '@/shared/components/layout/PageHeader';
 import { SettingsTabs } from '@/shared/components/layout/SettingsTabs';
 import { UserAvatar } from '@/shared/components/ui/avatar';
 import { Button } from '@/shared/components/ui/button';
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/shared/components/ui/dialog';
 import { FieldError } from '@/shared/components/ui/field-error';
 import { Input } from '@/shared/components/ui/input';
 import { Label } from '@/shared/components/ui/label';
@@ -24,21 +23,14 @@ interface AvatarForm {
   [key: string]: File | null;
 }
 
-interface DeleteAccountForm {
-  password: string;
-  [key: string]: string;
-}
-
 export default function Profile({ mustVerifyEmail, status }: { mustVerifyEmail: boolean; status?: string }) {
   const { props } = usePage<{ auth: { user: AppUser } }>();
   const { auth } = props;
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 
   const profileForm = useForm<ProfileForm>({ name: auth.user.name, email: auth.user.email });
   const avatarForm = useForm<AvatarForm>({ avatar: null });
-  const deleteForm = useForm<DeleteAccountForm>({ password: '' });
 
   const submitProfile: FormEventHandler = (e) => {
     e.preventDefault();
@@ -75,14 +67,6 @@ export default function Profile({ mustVerifyEmail, status }: { mustVerifyEmail: 
       avatarForm.transform((data) => data);
       avatarForm.delete(route('profile.avatar.destroy'), { preserveScroll: true });
     }
-  };
-
-  const submitDelete: FormEventHandler = (e) => {
-    e.preventDefault();
-    deleteForm.delete(route('profile.destroy'), {
-      onSuccess: () => setDeleteDialogOpen(false),
-      onError: () => deleteForm.reset('password'),
-    });
   };
 
   return (
@@ -145,51 +129,8 @@ export default function Profile({ mustVerifyEmail, status }: { mustVerifyEmail: 
             {profileForm.recentlySuccessful && <span className="text-sm text-green-600">Tersimpan</span>}
           </div>
         </form>
-
-        <div className="flex flex-col gap-2 rounded-lg border border-red-200 bg-red-50 p-4">
-          <p className="text-sm font-medium text-red-700">Hapus Akun</p>
-          <p className="text-sm text-red-600">Setelah akun dihapus, seluruh data terkait tidak dapat dikembalikan.</p>
-          <div>
-            <Button type="button" variant="destructive" size="sm" onClick={() => setDeleteDialogOpen(true)}>
-              Hapus Akun
-            </Button>
-          </div>
-        </div>
       </div>
 
-      <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Hapus akun Anda?</DialogTitle>
-          </DialogHeader>
-
-          <p className="text-sm text-gray-500">
-            Setelah akun dihapus, seluruh data terkait akan hilang permanen. Masukkan password untuk konfirmasi.
-          </p>
-
-          <form onSubmit={submitDelete} className="flex flex-col gap-4">
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="delete_password">Password</Label>
-              <Input
-                id="delete_password"
-                type="password"
-                value={deleteForm.data.password}
-                onChange={(e) => deleteForm.setData('password', e.target.value)}
-              />
-              <FieldError message={deleteForm.errors.password} />
-            </div>
-
-            <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setDeleteDialogOpen(false)}>
-                Batal
-              </Button>
-              <Button type="submit" variant="destructive" disabled={deleteForm.processing}>
-                {deleteForm.processing ? 'Menghapus...' : 'Hapus Akun'}
-              </Button>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
     </>
   );
 }

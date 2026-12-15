@@ -30,3 +30,12 @@ createInertiaApp({
 
 // This will set light / dark mode on load...
 initializeTheme();
+
+// PWA (2026-12-15): service worker hanya di build produksi (bukan saat dev/HMR Vite).
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {
+            /* gagal mendaftar tidak mengganggu aplikasi */
+        });
+    });
+}
