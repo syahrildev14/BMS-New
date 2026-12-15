@@ -23,7 +23,8 @@ export default defineConfig({
         port: 5173,
         // Jika error pada HMR (React Refresh), tambahkan ini:
         hmr: {
-            host: '192.168.1.203', // Sesuaikan dengan IP komputer server Anda
+            // Sesuaikan dengan IP komputer server Anda; untuk dev lokal: VITE_HMR_HOST=localhost
+            host: process.env.VITE_HMR_HOST || '192.168.1.203',
         },
     },
 });

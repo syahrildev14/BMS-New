@@ -23,6 +23,8 @@ export interface MenuItem {
   icon: LucideIcon;
   permission?: string;
   children?: MenuChild[];
+  /** Judul kelompok di sidebar; entry berurutan dengan section sama tampil di bawah satu judul. */
+  section?: string;
 }
 
 /**
@@ -32,10 +34,11 @@ export interface MenuItem {
  * `permission` difilter di AppLayout berdasarkan `auth.permissions` dari backend.
  */
 export const menuConfig: MenuItem[] = [
-  { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
+  { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, section: 'Utama' },
   {
     label: 'Master',
     icon: Boxes,
+    section: 'Utama',
     children: [
       { label: 'Barang', href: '/admin/items', permission: 'items.manage' },
       { label: 'Satuan', href: '/admin/satuans', permission: 'satuans.manage' },
@@ -51,6 +54,7 @@ export const menuConfig: MenuItem[] = [
   {
     label: 'Dapur',
     icon: ClipboardList,
+    section: 'Operasional',
     children: [
       { label: 'Order Saya', href: '/dapur/orders', permission: 'orders.manage' },
     ],
@@ -58,6 +62,7 @@ export const menuConfig: MenuItem[] = [
   {
     label: 'Purchasing',
     icon: ShoppingCart,
+    section: 'Operasional',
     children: [
       { label: 'Daftar Belanja Kering', href: '/purchasing/shopping-list', permission: 'purchase-notes.manage' },
       { label: 'Nota Pembelian', href: '/purchasing/purchase-notes', permission: 'purchase-notes.manage' },
@@ -69,6 +74,7 @@ export const menuConfig: MenuItem[] = [
   {
     label: 'Gudang',
     icon: Warehouse,
+    section: 'Operasional',
     children: [
       { label: 'Stok Barang', href: '/gudang/stock', permission: 'stock.manage' },
     ],
@@ -76,6 +82,7 @@ export const menuConfig: MenuItem[] = [
   {
     label: 'Ops',
     icon: Truck,
+    section: 'Operasional',
     children: [
       { label: 'Pengiriman (SJ & TT)', href: '/ops/delivery-notes', permission: 'delivery-notes.manage' },
       { label: 'Crosscheck H+1', href: '/ops/verifications', permission: 'delivery-verifications.manage' },
@@ -85,6 +92,7 @@ export const menuConfig: MenuItem[] = [
   {
     label: 'Finance',
     icon: Receipt,
+    section: 'Keuangan',
     children: [
       { label: 'Invoice', href: '/finance/invoices', permission: 'invoices.manage' },
       { label: 'Utang Supplier', href: '/finance/supplier-bills', permission: 'supplier-bills.manage' },
@@ -93,6 +101,7 @@ export const menuConfig: MenuItem[] = [
   {
     label: 'Admin',
     icon: ShieldCheck,
+    section: 'Sistem',
     children: [
       { label: 'Role & Permission', href: '/admin/roles', permission: 'roles.manage' },
       { label: 'Pengguna', href: '/admin/users', permission: 'users.manage' },

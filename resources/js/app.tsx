@@ -5,6 +5,8 @@ import { createRoot } from 'react-dom/client';
 import { route as routeFn } from 'ziggy-js';
 import { initializeTheme } from './hooks/use-appearance';
 import { AppProviders } from './providers/AppProviders';
+// Dipasang sedini mungkin agar event `beforeinstallprompt` tidak terlewat.
+import './shared/hooks/use-pwa-install';
 
 declare global {
     const route: typeof routeFn;

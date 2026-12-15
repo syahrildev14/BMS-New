@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AuthLayout from '@/layouts/auth/auth-split-layout';
+import { InstallAppButton } from '@/shared/components/InstallAppButton';
 
 interface LoginForm {
     [key: string]: string | boolean | number | null;
@@ -72,7 +73,7 @@ export default function Login({ status }: LoginProps) {
                                 value={data.password}
                                 onChange={(e) => setData('password', e.target.value)}
                                 placeholder="••••••••"
-                                className="pl-9 pr-9"
+                                className="pr-9 pl-9"
                             />
                             <button
                                 type="button"
@@ -95,6 +96,8 @@ export default function Login({ status }: LoginProps) {
             </form>
 
             {status && <div className="mt-4 text-center text-sm font-medium text-green-600">{status}</div>}
+
+            <InstallAppButton variant="block" />
         </AuthLayout>
     );
 }

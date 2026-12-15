@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\DapurController;
 use App\Http\Controllers\Admin\DocumentTemplateController;
 use App\Http\Controllers\Admin\DriverController;
 use App\Http\Controllers\Admin\ItemController;
+use App\Http\Controllers\Admin\LogoController;
 use App\Http\Controllers\Admin\PricingController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SatuanController;
@@ -195,6 +196,8 @@ Route::middleware(['auth'])->group(function () {
             Route::get('appearance', [AppearanceController::class, 'index'])->name('appearance.index');
             Route::put('appearance', [AppearanceController::class, 'update'])->name('appearance.update');
             Route::delete('appearance', [AppearanceController::class, 'destroy'])->name('appearance.destroy');
+            Route::post('appearance/logo', [LogoController::class, 'update'])->name('appearance.logo.update');
+            Route::delete('appearance/logo', [LogoController::class, 'destroy'])->name('appearance.logo.destroy');
         });
 
         Route::post('backups/export', [BackupController::class, 'export'])

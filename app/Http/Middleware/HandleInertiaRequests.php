@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Services\AppearanceService;
+use App\Services\LogoService;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -48,6 +49,7 @@ class HandleInertiaRequests extends Middleware
                 'permissions' => $request->user()?->getAllPermissions()->pluck('name') ?? [],
             ],
             'appearance' => app(AppearanceService::class)->theme(),
+            'logo' => app(LogoService::class)->url(),
             'flash' => [
                 'success' => $request->session()->get('success'),
                 'error' => $request->session()->get('error'),

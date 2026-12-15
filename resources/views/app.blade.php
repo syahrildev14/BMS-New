@@ -6,9 +6,16 @@
 
         <title inertia>{{ config('app.name', 'Laravel') }}</title>
 
-        <link rel="icon" href="/favicon.ico?v=20261215" sizes="any">
-        <link rel="icon" type="image/png" href="/logo-icon.png?v=20261215">
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261215">
+        {{-- Logo bisa diganti admin (Admin > Tampilan); tanpa unggahan pakai ikon bawaan. --}}
+        @php($logo = app(\App\Services\LogoService::class))
+        @if ($logo->isCustom())
+            <link rel="icon" href="{{ $logo->url() }}">
+            <link rel="apple-touch-icon" href="{{ $logo->url() }}">
+        @else
+            <link rel="icon" href="/favicon.ico?v=20261215" sizes="any">
+            <link rel="icon" type="image/png" href="/logo-icon.png?v=20261215">
+            <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261215">
+        @endif
 
         {{-- PWA (2026-12-15): bisa dipasang seperti aplikasi di HP/laptop --}}
         <link rel="manifest" href="/manifest.webmanifest">
